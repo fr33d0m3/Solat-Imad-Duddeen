@@ -19,6 +19,7 @@ import {
 } from './prayer.js'
 import { todayStringInZone } from './time.js'
 import { initStarsPanel } from './stars-panel.js'
+import { initZodiacZoom } from './zodiac-zoom.js'
 
 const byId = id => document.getElementById(id)
 const form = byId('settings-form')
@@ -387,6 +388,7 @@ starsPanel = initStarsPanel({
   getLocation: readLocation,
   getDefaultDate: () => dateInput.value
 })
+initZodiacZoom()
 calculate()
 
 if (window.location.protocol.startsWith('http') && 'serviceWorker' in navigator) {

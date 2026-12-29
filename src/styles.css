@@ -182,3 +182,15 @@ input::placeholder, textarea::placeholder { color: #9a8c76; }
 .zodiac-map { margin: 12px 0 16px; padding: 10px; background: #fbf3e2; border: 1px solid var(--line); border-radius: 6px; }
 .zodiac-map svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .zodiac-map figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* Zum peta buruj */
+.zodiac-stage { position: relative; max-width: 560px; margin: 0 auto; overflow: hidden; touch-action: none; border-radius: 4px; cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.zodiac-stage:focus-visible { outline: 3px solid #a56b2a55; outline-offset: 2px; }
+.zodiac-stage.is-zoomed { cursor: grab; }
+.zodiac-stage.is-dragging { cursor: grabbing; }
+.zodiac-stage svg { transform-origin: 0 0; will-change: transform; }
+.zodiac-zoom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.zodiac-zoom-bar button { min-width: 44px; min-height: 44px; padding: 0 12px; font: inherit; font-size: 18px; color: #4a3428; background: #fffdf7; border: 1px solid #cdbb98; border-radius: 3px; cursor: pointer; }
+.zodiac-zoom-bar button:disabled { opacity: .4; cursor: default; }
+.zodiac-zoom-hint { color: var(--muted); font-size: 12px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .zodiac-stage svg { transition: none; } }

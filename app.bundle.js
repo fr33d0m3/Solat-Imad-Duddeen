@@ -1,5 +1,5 @@
 (() => {
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/location.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/location.js
   var city = (id, nama, country, region, lat, lon, timeZone) => ({
     id,
     nama,
@@ -273,7 +273,7 @@
     return locations;
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/vendor/adhan.esm.min.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/vendor/adhan.esm.min.js
   function t(t2, e2, n2) {
     return (e2 = function(t3) {
       var e3 = function(t4, e4) {
@@ -599,7 +599,7 @@
     return b(M(Math.atan2(n2, r2 - a2)));
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/time.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/time.js
   function partsFor(date, timeZone, options) {
     return new Intl.DateTimeFormat("en-GB", { timeZone, ...options }).formatToParts(date);
   }
@@ -715,7 +715,7 @@
     return new Date(candidates[0]);
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/prayer.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/prayer.js
   var DEFAULT_METHOD = "singapore";
   var PRAYER_LABELS = Object.freeze({
     fajr: "Fajr",
@@ -844,7 +844,7 @@
     };
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/star-data.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/star-data.js
   var BURUJ_12 = [
     {
       "id": "aries",
@@ -1648,7 +1648,7 @@
     return SKY_OBJECTS.find((object) => object.id === id) || null;
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/buruj-glyphs.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/buruj-glyphs.js
   var BURUJ_GLYPHS = {
     aries: "M10 22 C4 26 4 38 14 38 C22 38 24 30 22 26 M38 22 C44 26 44 38 34 38 C26 38 24 30 26 26 M18 14 Q24 10 30 14",
     taurus: "M6 12 C12 22 18 26 24 26 C30 26 36 22 42 12 M16 34 C13 28 35 28 32 34 C35 40 13 40 16 34",
@@ -1664,7 +1664,7 @@
     pisces: "M6 16 C14 8 22 18 24 24 C22 30 14 40 6 32 M42 16 C34 8 26 18 24 24 C26 30 34 40 42 32 M24 24 H44"
   };
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/vendor/astronomy.esm.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/vendor/astronomy.esm.js
   var C_AUDAY = 173.1446326846693;
   var KM_PER_AU = 14959787069098932e-8;
   var AU_PER_LY = 63241.07708807546;
@@ -4164,7 +4164,7 @@
     NodeEventKind2[NodeEventKind2["Descending"] = -1] = "Descending";
   })(NodeEventKind || (NodeEventKind = {}));
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/star-astronomy.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/star-astronomy.js
   var ALLOWED_BODIES = /* @__PURE__ */ new Set([
     "Sun",
     "Moon",
@@ -4269,7 +4269,7 @@
     };
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/stars-panel.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/stars-panel.js
   var byId = (id) => document.getElementById(id);
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -4485,7 +4485,186 @@
     };
   }
 
-  // ../../../home/user/takwim-hilal/swiss-knife-prototype/apps/solat-offline/src/main.js
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/zodiac-zoom.js
+  var ZOOM_MIN = 1;
+  var ZOOM_MAX = 4;
+  var ZOOM_STEP = 1.5;
+  var DOUBLE_TAP_ZOOM = 2.5;
+  var clamp = (v2, lo, hi) => Math.min(hi, Math.max(lo, v2));
+  function clampView(view, width, height) {
+    const s2 = clamp(view.s, ZOOM_MIN, ZOOM_MAX);
+    const x = clamp(view.x, width * (1 - s2), 0);
+    const y2 = clamp(view.y, height * (1 - s2), 0);
+    return { s: s2, x, y: y2 };
+  }
+  function zoomAt(view, newS, px, py, width, height) {
+    const s2 = clamp(newS, ZOOM_MIN, ZOOM_MAX);
+    const cx = (px - view.x) / view.s;
+    const cy = (py - view.y) / view.s;
+    return clampView({ s: s2, x: px - cx * s2, y: py - cy * s2 }, width, height);
+  }
+  function anchorView(s2, cx, cy, px, py) {
+    return { s: s2, x: px - cx * s2, y: py - cy * s2 };
+  }
+  function contentPoint(view, px, py) {
+    return { x: (px - view.x) / view.s, y: (py - view.y) / view.s };
+  }
+  var reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function initZodiacZoom(doc = globalThis.document) {
+    var _a;
+    const figure = doc == null ? void 0 : doc.querySelector(".zodiac-map");
+    const svg = figure == null ? void 0 : figure.querySelector(".zodiac-svg");
+    if (!svg || figure.dataset.zoomReady) return null;
+    figure.dataset.zoomReady = "1";
+    const stage = doc.createElement("div");
+    stage.className = "zodiac-stage";
+    stage.tabIndex = 0;
+    stage.setAttribute("role", "region");
+    stage.setAttribute("aria-label", "Peta buruj boleh di-zum. Gunakan butang + dan \u2212, atau tekan + dan \u2212 pada papan kekunci.");
+    svg.before(stage);
+    stage.append(svg);
+    const bar = doc.createElement("div");
+    bar.className = "zodiac-zoom-bar";
+    bar.innerHTML = '<button type="button" data-act="out" aria-label="Zum keluar">\u2212</button><button type="button" data-act="reset" aria-label="Set semula zum">100%</button><button type="button" data-act="in" aria-label="Zum masuk">+</button><span class="zodiac-zoom-hint">Tatal dengan Ctrl atau cubit untuk zum \xB7 seret untuk alih \xB7 dwi-klik untuk zum</span>';
+    stage.after(bar);
+    const btn = (act) => bar.querySelector(`[data-act="${act}"]`);
+    let target = { s: 1, x: 0, y: 0 };
+    let current = { ...target };
+    let frame = 0;
+    const size = () => ({ w: stage.clientWidth, h: stage.clientHeight });
+    const local = (e2) => {
+      const r2 = stage.getBoundingClientRect();
+      return { x: e2.clientX - r2.left, y: e2.clientY - r2.top };
+    };
+    function paint() {
+      frame = 0;
+      const k = reducedMotion() ? 1 : 0.22;
+      current = {
+        s: current.s + (target.s - current.s) * k,
+        x: current.x + (target.x - current.x) * k,
+        y: current.y + (target.y - current.y) * k
+      };
+      const settled = Math.abs(current.s - target.s) < 5e-4 && Math.abs(current.x - target.x) < 0.2 && Math.abs(current.y - target.y) < 0.2;
+      if (settled) current = { ...target };
+      svg.style.transform = `translate(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px) scale(${current.s.toFixed(4)})`;
+      if (!settled) frame = requestAnimationFrame(paint);
+    }
+    function syncControls() {
+      btn("reset").textContent = Math.round(target.s * 100) + "%";
+      btn("in").disabled = target.s >= ZOOM_MAX - 1e-3;
+      btn("out").disabled = target.s <= ZOOM_MIN + 1e-3;
+      stage.classList.toggle("is-zoomed", target.s > ZOOM_MIN + 1e-3);
+    }
+    function go(next) {
+      const { w: w2, h: h2 } = size();
+      target = clampView(next, w2, h2);
+      syncControls();
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    bar.addEventListener("click", (e2) => {
+      var _a2;
+      const act = (_a2 = e2.target.closest("[data-act]")) == null ? void 0 : _a2.dataset.act;
+      if (!act) return;
+      const { w: w2, h: h2 } = size();
+      const cx = w2 / 2, cy = h2 / 2;
+      if (act === "in") go(zoomAt(target, target.s * ZOOM_STEP, cx, cy, w2, h2));
+      if (act === "out") go(zoomAt(target, target.s / ZOOM_STEP, cx, cy, w2, h2));
+      if (act === "reset") go({ s: 1, x: 0, y: 0 });
+    });
+    stage.addEventListener("wheel", (e2) => {
+      if (!(e2.ctrlKey || e2.metaKey)) return;
+      e2.preventDefault();
+      const { w: w2, h: h2 } = size();
+      const dy = e2.deltaMode === 1 ? e2.deltaY * 16 : e2.deltaY;
+      const p2 = local(e2);
+      go(zoomAt(target, target.s * Math.exp(-dy * 25e-4), p2.x, p2.y, w2, h2));
+    }, { passive: false });
+    const pointers = /* @__PURE__ */ new Map();
+    let drag = null;
+    let pinch = null;
+    const beginDrag = (view) => {
+      const first = [...pointers.values()][0];
+      drag = { x: first.x, y: first.y, view: { ...view } };
+    };
+    const beginPinch = () => {
+      const [a2, b2] = [...pointers.values()];
+      const mid = { x: (a2.x + b2.x) / 2, y: (a2.y + b2.y) / 2 };
+      const dist = Math.hypot(a2.x - b2.x, a2.y - b2.y) || 1;
+      const c2 = contentPoint(target, mid.x, mid.y);
+      pinch = { dist, s0: target.s, mid, c: c2 };
+    };
+    stage.addEventListener("pointerdown", (e2) => {
+      var _a2;
+      if (e2.button > 0) return;
+      (_a2 = stage.setPointerCapture) == null ? void 0 : _a2.call(stage, e2.pointerId);
+      const p2 = local(e2);
+      pointers.set(e2.pointerId, p2);
+      if (pointers.size === 1) beginDrag(target);
+      if (pointers.size === 2) {
+        drag = null;
+        beginPinch();
+      }
+    });
+    stage.addEventListener("pointermove", (e2) => {
+      if (!pointers.has(e2.pointerId)) return;
+      const p2 = local(e2);
+      pointers.set(e2.pointerId, p2);
+      const { w: w2, h: h2 } = size();
+      if (pointers.size === 2 && pinch) {
+        const [a2, b2] = [...pointers.values()];
+        const mid = { x: (a2.x + b2.x) / 2, y: (a2.y + b2.y) / 2 };
+        const dist = Math.hypot(a2.x - b2.x, a2.y - b2.y) || 1;
+        const s2 = pinch.s0 * (dist / pinch.dist);
+        go(clampView(anchorView(clamp(s2, ZOOM_MIN, ZOOM_MAX), pinch.c.x, pinch.c.y, mid.x, mid.y), w2, h2));
+      } else if (pointers.size === 1 && drag && target.s > ZOOM_MIN) {
+        stage.classList.add("is-dragging");
+        go({ s: target.s, x: drag.view.x + (p2.x - drag.x), y: drag.view.y + (p2.y - drag.y) });
+      }
+    });
+    const endPointer = (e2) => {
+      if (!pointers.has(e2.pointerId)) return;
+      pointers.delete(e2.pointerId);
+      pinch = null;
+      if (pointers.size === 1) beginDrag(target);
+      if (pointers.size === 0) {
+        drag = null;
+        stage.classList.remove("is-dragging");
+      }
+    };
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
+    stage.addEventListener("dblclick", (e2) => {
+      const { w: w2, h: h2 } = size();
+      if (target.s > ZOOM_MIN + 1e-3) return go({ s: 1, x: 0, y: 0 });
+      const p2 = local(e2);
+      go(zoomAt(target, DOUBLE_TAP_ZOOM, p2.x, p2.y, w2, h2));
+    });
+    stage.addEventListener("keydown", (e2) => {
+      const { w: w2, h: h2 } = size();
+      const step = 40;
+      const keys = {
+        "+": () => go(zoomAt(target, target.s * ZOOM_STEP, w2 / 2, h2 / 2, w2, h2)),
+        "=": () => go(zoomAt(target, target.s * ZOOM_STEP, w2 / 2, h2 / 2, w2, h2)),
+        "-": () => go(zoomAt(target, target.s / ZOOM_STEP, w2 / 2, h2 / 2, w2, h2)),
+        "0": () => go({ s: 1, x: 0, y: 0 }),
+        ArrowLeft: () => go({ ...target, x: target.x + step }),
+        ArrowRight: () => go({ ...target, x: target.x - step }),
+        ArrowUp: () => go({ ...target, y: target.y + step }),
+        ArrowDown: () => go({ ...target, y: target.y - step })
+      };
+      if (keys[e2.key]) {
+        e2.preventDefault();
+        keys[e2.key]();
+      }
+    });
+    (_a = globalThis.addEventListener) == null ? void 0 : _a.call(globalThis, "resize", () => go(target));
+    go({ s: 1, x: 0, y: 0 });
+    return { get view() {
+      return { ...target };
+    }, reset: () => go({ s: 1, x: 0, y: 0 }) };
+  }
+
+  // ../../../../../../tmp/solat-pwa-xopou5kb/src/main.js
   var byId2 = (id) => document.getElementById(id);
   var form = byId2("settings-form");
   var presetSelect = byId2("preset");
@@ -4822,6 +5001,7 @@
     getLocation: readLocation,
     getDefaultDate: () => dateInput.value
   });
+  initZodiacZoom();
   calculate();
   if (window.location.protocol.startsWith("http") && "serviceWorker" in navigator) {
     window.addEventListener("load", () => {

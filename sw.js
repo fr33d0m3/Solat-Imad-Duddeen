@@ -1,25 +1,28 @@
-const CACHE_NAME = 'solat-offline-v13'
+const CACHE_NAME = 'solat-offline-v152'
 const APP_ASSETS = [
+  './app.bundle.js',
   './index.html',
   './manifest.webmanifest',
-  './public/icons/icon.svg',
+  './public/icons/apple-touch-icon-180.png',
   './public/icons/icon-192.png',
   './public/icons/icon-512.png',
-  './src/styles.css',
-  './src/main.js',
-  './src/location.js',
-  './src/prayer.js',
-  './src/time.js',
-  './src/star-data.js',
-  './src/star-astronomy.js',
-  './src/stars-panel.js',
-  './src/buruj-glyphs.js',
-  './src/vendor/adhan.esm.min.js',
-  './src/vendor/ADHAN-LICENSE.txt',
-  './src/vendor/astronomy.esm.js',
-  './src/vendor/ASTRONOMY-ENGINE-LICENSE.txt',
+  './public/icons/icon.svg',
+  './src/HYG-CC-BY-SA-4.0.txt',
   './src/HYG-LICENSE.txt',
-  './src/HYG-CC-BY-SA-4.0.txt'
+  './src/buruj-glyphs.js',
+  './src/location.js',
+  './src/main.js',
+  './src/prayer.js',
+  './src/star-astronomy.js',
+  './src/star-data.js',
+  './src/stars-panel.js',
+  './src/styles.css',
+  './src/time.js',
+  './src/vendor/ADHAN-LICENSE.txt',
+  './src/vendor/ASTRONOMY-ENGINE-LICENSE.txt',
+  './src/vendor/adhan.esm.min.js',
+  './src/vendor/astronomy.esm.js',
+  './src/zodiac-zoom.js'
 ]
 
 self.addEventListener('install', event => {
