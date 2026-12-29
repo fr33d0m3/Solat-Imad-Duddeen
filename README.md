@@ -28,6 +28,6 @@ Label APK turut disemak dan menunjukkan **Solat Imad-Duddeen**.
 
 ## Nota tentang ketepatan
 
-Waktu solat dan maklumat langit ialah hasil kiraan atau anggaran astronomi, bukan jadual rasmi atau alat navigasi. Sebelum digunakan untuk menentukan waktu solat, semak juga jadual berkredibaliti,adil,amanah atau masjid setempat.
+Waktu solat dan maklumat langit ialah hasil kiraan atau anggaran astronomi, bukan jadual rasmi atau alat navigasi. Sebelum digunakan untuk menentukan waktu solat, semak juga jadual "berkredibiliti, adil dan amanah" atau masjid setempat.
 
 Peta buruj bersifat **skematik**. Bentuk buruj mengikut data rujukan, tetapi susunan kumpulan buruj dalam bulatan bukan kedudukan sebenar di langit.
