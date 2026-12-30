@@ -1,0 +1,10 @@
+{
+  "name": "solat-offline",
+  "private": true,
+  "version": "1.5.2",
+  "type": "module",
+  "description": "Offline Solat guide with local city presets, sky catalogue and no maps or APIs",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
