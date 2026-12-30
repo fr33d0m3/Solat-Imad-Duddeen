@@ -1,4 +1,4 @@
-olat Imad-Duddeen
+Solat Imad-Duddeen
 Panduan waktu solat dan rujukan langit yang berjalan sepenuhnya luar talian. 99 bandar preset, hisab dikira di peranti, panel bintang/buruj (Baca & Guna) dan peta buruj skematik. Tiada GPS, peta lokasi atau API.
 
 Fail keluaran (v1.5.2)
