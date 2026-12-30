@@ -1,7 +1,7 @@
 {
   "name": "solat-offline",
   "private": true,
-  "version": "1.5.2",
+  "version": "1.5.3",
   "type": "module",
   "description": "Offline Solat guide with local city presets, sky catalogue and no maps or APIs",
   "scripts": {

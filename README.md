@@ -2,24 +2,24 @@
 
 Panduan waktu solat dan rujukan langit yang berjalan sepenuhnya luar talian. 99 bandar preset, hisab dikira di peranti, panel bintang/buruj (Baca & Guna) dan peta buruj skematik. Tiada GPS, peta lokasi atau API.
 
-## Fail keluaran (v1.5.2)
+## Fail keluaran (v1.5.3)
 
-- **APK Android:** `solat-offline-1.5.2.apk` (versionCode 9)
-- **PWA (iOS dan web):** `solat-offline-pwa-v1.5.2.zip`
+- **APK Android:** `solat-offline-1.5.3.apk` (versionCode 10)
+- **PWA (iOS dan web):** `solat-offline-pwa-v1.5.3.zip`
 - **Checksum:** `SHA256SUMS.txt`
 
 Sahkan checksum selepas muat turun:
 
 | Fail | SHA-256 |
 |---|---|
-| `solat-offline-1.5.2.apk` | `4ab3ff82fae6de38ca4139ee1b3555409a39fdacb98a48cd0b26b29a84635adc` |
-| `solat-offline-pwa-v1.5.2.zip` | `a26bcae12d482ad4c0bb20b092100f1d3f4fd708d968237789b78f0a41d3c484` |
+| `solat-offline-1.5.3.apk` | `e4c290abd5ba03e8dab9e4b128a58ca4afdd62896efd2e11a9080ba0d904b9dd` |
+| `solat-offline-pwa-v1.5.3.zip` | `642e1ac158abfdd76fdbdf0c35d65b2a809b0ccd4945435cfa2a4713b0421cb0` |
 
 APK ditandatangani dengan sijil yang sama seperti v1.3.0 hingga v1.5.1. Package `com.solat.offline`. Keizinan INTERNET tidak diperlukan.
 
 ## Android (APK)
 
-1. Buka halaman release **v1.5.2** dan muat turun `solat-offline-1.5.2.apk`.
+1. Buka halaman release **v1.5.3** dan muat turun `solat-offline-1.5.3.apk`.
 2. Sahkan checksum (pilihan, tetapi disyorkan).
 3. Buka fail APK dari pemberitahuan muat turun atau app Fail.
 4. Jika telefon minta, benarkan **Pasang aplikasi tidak diketahui** untuk app yang anda guna. Kebenaran ini hanya untuk app itu.
@@ -32,7 +32,7 @@ APK ditandatangani dengan sijil yang sama seperti v1.3.0 hingga v1.5.1. Package 
 
 iOS tidak memasang APK. Anda perlu pasang versi web (PWA), dan ia mesti dihoskan di alamat HTTPS.
 
-1. Muat turun `solat-offline-pwa-v1.5.2.zip` dari release v1.5.2.
+1. Muat turun `solat-offline-pwa-v1.5.3.zip` dari release v1.5.3.
 2. Nyahzip di komputer. Pastikan `index.html` berada di aras paling atas folder.
 3. Muat naik semua isi folder itu ke hosting statik HTTPS. Contohnya GitHub Pages atau hosting lain.
 4. Di iPhone, buka alamat itu dalam **Safari** (bukan Chrome).
@@ -44,18 +44,22 @@ iOS tidak memasang APK. Anda perlu pasang versi web (PWA), dan ia mesti dihoskan
 - iOS boleh memadam data laman yang lama tidak digunakan. Lokasi tersimpan mungkin hilang jika ini berlaku.
 - Jika anda tidak mahu hosting sendiri, guna Android atau telefon yang boleh pasang APK.
 
-## Apa yang berubah (v1.5.2)
+## Apa yang berubah (v1.5.3)
 
+- **Ikon baharu:** ikon app, ikon PWA dan ikon skrin utama iOS (180 px) kini menggunakan reka bentuk terkini.
 - **Zum peta buruj:** butang −, 100% dan +. Ctrl+tatal atau cubit untuk zum. Seret untuk alih bila di-zum. Dwi-klik untuk zum ke 250%. Papan kekunci: `+`, `−`, `0`, anak panah.
 - **Pembaikan PWA:** fail `app.bundle.js` kini diprecache, jadi app boleh dibuka luar talian selepas pemasangan.
 - **Pembaikan iOS:** ikon skrin utama 180 px dan meta web app untuk mod skrin penuh.
 - **Pengukuhan APK:** akses fail lain dari WebView dimatikan. Pautan luar dibuka dalam pelayar peranti. Butang Back kembali dalam app sebelum keluar.
+
+Perubahan v1.5.2: zum peta buruj, pembaikan PWA dan iOS, pengukuhan WebView.
 
 Perubahan v1.5.1: nama app ditukar kepada Solat Imad-Duddeen.
 
 ## Hasil ujian
 
 - `node --test`: **15 ujian lulus**, 0 gagal.
+- Ikon launcher APK disahkan sama piksel dengan ikon sumber.
 - Chromium pada aset APK dan PWA, 390×844 dan 1280×900: tajuk betul, 12 kad, 12 ikon, peta 12 buruj dengan nombor, tiada overflow, tiada permintaan luar, tiada ralat.
 - Ujian zum dalam Chromium: butang, Ctrl+tatal, seret, had, dwi-klik, papan kekunci dan set semula lulus.
 - Ujian offline PWA dalam Chromium lulus.

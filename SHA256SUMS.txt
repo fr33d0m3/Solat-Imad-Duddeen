@@ -1,2 +1,2 @@
-4ab3ff82fae6de38ca4139ee1b3555409a39fdacb98a48cd0b26b29a84635adc  solat-offline-1.5.2.apk
-a26bcae12d482ad4c0bb20b092100f1d3f4fd708d968237789b78f0a41d3c484  solat-offline-pwa-v1.5.2.zip
+e4c290abd5ba03e8dab9e4b128a58ca4afdd62896efd2e11a9080ba0d904b9dd  solat-offline-1.5.3.apk
+642e1ac158abfdd76fdbdf0c35d65b2a809b0ccd4945435cfa2a4713b0421cb0  solat-offline-pwa-v1.5.3.zip

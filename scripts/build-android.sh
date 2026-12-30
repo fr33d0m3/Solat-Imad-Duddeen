@@ -8,7 +8,7 @@ set -euo pipefail
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 TOOLS="${TOOLS:?set TOOLS ke folder alat}"
 SIGN_DIR="${SIGN_DIR:-/home/user/solat-release-signing}"
-VERSION=1.5.2; VERSION_CODE=9
+VERSION=1.5.3; VERSION_CODE=10
 JAVA_HOME="$(ls -d "$TOOLS"/jdk-17* | head -1)"; export JAVA_HOME; export PATH="$JAVA_HOME/bin:$PATH"
 SDK="$TOOLS/sdk"; BT="$SDK/build-tools/34.0.0"; JAR="$SDK/platforms/android-34/android.jar"
 ESB="$TOOLS/esb/node_modules/.bin/esbuild"
