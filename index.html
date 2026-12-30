@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4a3428" />
+    <meta name="description" content="Garis panduan waktu solat dan panel bintang/buruj offline; tiada peta lokasi, GPS atau API." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./public/icons/apple-touch-icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Solat Imad-Duddeen" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="./public/icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <title>Solat Imad-Duddeen — Waktu Solat &amp; Langit</title>
+  </head>
+  <body>
+    <header class="hero">
+      <svg class="hero-pattern" aria-hidden="true" width="100%" height="100%">
+        <defs>
+          <pattern id="solat-geometric-pattern" width="72" height="72" patternUnits="userSpaceOnUse">
+            <path d="M36 3 44 28 69 36 44 44 36 69 28 44 3 36 28 28Z" fill="none" stroke="currentColor" stroke-width="1" />
+            <circle cx="36" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#solat-geometric-pattern)" />
+      </svg>
+      <div class="hero-inner">
+        <div class="hero-copy-block">
+          <p class="eyebrow">PANDUAN WAKTU SOLAT · OFFLINE</p>
+          <div class="title-row">
+            <span class="hero-mark" aria-hidden="true">
+              <svg class="nabawi-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <rect class="icon-background" width="512" height="512" rx="64" fill="#fff8ec"/>
+                <defs>
+                  <g id="nabawi-minaret">
+                    <!-- crescent and finial -->
+                    <path d="M60 18A13 13 0 1 0 72 31A10 10 0 1 1 60 18Z" fill="#9a5b32"/>
+                    <path d="M60 31V48M52 39H68" fill="none" stroke="#9a5b32" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M48 70V58C48 46 72 46 72 58V70Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M42 104V86C42 66 78 66 78 86V104Z" fill="#5b4635" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M40 102H80V118H40Z" fill="#3f8f5b" stroke="#0f5138" stroke-width="3"/>
+                    <path d="M48 72H72M44 86H76M46 96H74" fill="none" stroke="#d6ad72" stroke-width="3"/>
+                    <!-- upper balcony -->
+                    <path d="M28 132H92L84 148H36Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M32 132V120H88V132M38 120V132M50 120V132M62 120V132M74 120V132M84 120V132" fill="none" stroke="#9a5b32" stroke-width="3"/>
+                    <path d="M40 148H80L86 254H34Z" fill="#f1d59b" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M46 164V184C46 196 62 196 62 184V164M66 164V184C66 196 82 196 82 184V164" fill="#5b4635"/>
+                    <path d="M42 208H78M40 232H82" fill="none" stroke="#9a5b32" stroke-width="3"/>
+                    <!-- middle balcony -->
+                    <path d="M24 254H96L88 272H32Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M28 254V242H92V254M36 242V254M50 242V254M64 242V254M78 242V254M88 242V254" fill="none" stroke="#9a5b32" stroke-width="3"/>
+                    <!-- patterned lower shaft -->
+                    <path d="M34 272H86L96 360H24Z" fill="#f1d59b" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M34 288L82 306L34 324L82 342M30 324L78 342M38 280L86 298" fill="none" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M40 278L30 296L40 314L30 332L40 350M76 278L86 296L76 314L86 332L76 350" fill="none" stroke="#d6ad72" stroke-width="3"/>
+                    <!-- lower balcony and base -->
+                    <path d="M16 360H104L96 378H24Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M20 360V348H100V360M28 348V360M42 348V360M56 348V360M70 348V360M84 348V360M96 348V360" fill="none" stroke="#9a5b32" stroke-width="3"/>
+                    <path d="M28 378H92L100 428H20Z" fill="#f1d59b" stroke="#9a5b32" stroke-width="4"/>
+                    <path d="M40 394V412C40 424 54 424 54 412V394M66 394V412C66 424 80 424 80 412V394" fill="#5b4635"/>
+                    <path d="M14 428H106V444H14Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="4"/>
+                  </g>
+                </defs>
+              
+                <!-- Two tall minarets frame the dome, as in the supplied visual reference. -->
+                <use href="#nabawi-minaret"/>
+                <use href="#nabawi-minaret" transform="translate(512 0) scale(-1 1)"/>
+              
+                <!-- Central green dome and its ribbed base. -->
+                <path d="M116 354V330C116 232 170 164 256 164C342 164 396 232 396 330V354Z" fill="#16734f" stroke="#0f5138" stroke-width="7"/>
+                <path d="M256 166V352M224 170C192 224 184 288 188 352M288 170C320 224 328 288 324 352M190 184C154 238 146 298 150 352M322 184C358 238 366 298 362 352M158 214C132 258 128 308 132 352M354 214C380 258 384 308 380 352" fill="none" stroke="#0f5138" stroke-width="3" opacity=".85"/>
+                <path d="M126 338H386V408H126Z" fill="#1d8058" stroke="#0f5138" stroke-width="6"/>
+                <path d="M140 350H372M140 398H372" fill="none" stroke="#d6ad72" stroke-width="4"/>
+                <path d="M148 408V376C148 358 174 358 174 376V408M196 408V376C196 358 222 358 222 376V408M244 408V376C244 358 270 358 270 376V408M292 408V376C292 358 318 358 318 376V408M340 408V376C340 358 366 358 366 376V408" fill="#0f5138"/>
+                <path d="M156 408V382C156 372 166 372 166 382V408M204 408V382C204 372 214 372 214 382V408M252 408V382C252 372 262 372 262 382V408M300 408V382C300 372 310 372 310 382V408M348 408V382C348 372 358 372 358 382V408" fill="#d6ad72"/>
+              
+                <!-- Gold finial and crescent above the dome. -->
+                <path d="M256 164V104M244 124H268M248 108H264" fill="none" stroke="#9a5b32" stroke-width="7" stroke-linecap="round"/>
+                <path d="M256 88L266 102L256 116L246 102Z M256 120L264 132L256 144L248 132Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="3"/>
+                <path d="M256 54A18 18 0 1 0 272 68A14 14 0 1 1 256 54Z" fill="#9a5b32"/>
+              
+                <!-- Golden foreground wall and small pinnacles. -->
+                <path d="M8 444H504V496H8Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="6"/>
+                <path d="M10 462H502M10 480H502M10 496H502M64 444V462M144 444V462M224 444V462M304 444V462M384 444V462M464 444V462M104 462V480M184 462V480M264 462V480M344 462V480M424 462V480M64 480V496M144 480V496M224 480V496M304 480V496M384 480V496M464 480V496" fill="none" stroke="#9a5b32" stroke-width="3"/>
+                <path d="M8 444L18 424L28 444L38 424L48 444L58 424L68 444L78 424L88 444L98 424L108 444L118 424L128 444L138 424L148 444L158 424L168 444L178 424L188 444L198 424L208 444L218 424L228 444L238 424L248 444L258 424L268 444L278 424L288 444L298 424L308 444L318 424L328 444L338 424L348 444L358 424L368 444L378 424L388 444L398 424L408 444L418 424L428 444L438 424L448 444L458 424L468 444L478 424L488 444L498 424L508 444Z" fill="#d6ad72" stroke="#9a5b32" stroke-width="3"/>
+              </svg>
+            </span>
+            <h1>Solat Imad-Duddeen</h1>
+          </div>
+          <p class="hero-copy">Preset bandar utama seluruh dunia atau lat/long manual, timezone dan hisab pada peranti. Panel <strong>Baca/Guna</strong> untuk 12 buruj dan objek langit juga tersedia. Tiada GPS, peta, Bluetooth atau internet diperlukan untuk kiraan.</p>
+        </div>
+        <span class="offline-badge" aria-label="Modul offline">● OFFLINE-FIRST</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark">HISAB ASTRONOMI</p>
+            <h2 id="results-title">Waktu solat</h2>
+          </div>
+          <span id="engine-badge" class="local-note">adhan</span>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Sedia untuk dikira.</p>
+        <p id="summary" class="summary"></p>
+        <div id="prayer-grid" class="prayer-grid" aria-label="Waktu solat"></div>
+        <div class="qibla-row">
+          <div>
+            <p class="eyebrow dark">ARAH</p>
+            <p id="qibla" class="qibla">—</p>
+          </div>
+          <p class="small-note">Sudut dari utara. Ini bukan kompas sensor.</p>
+        </div>
+        <details id="calculation-details" class="calculation-details">
+          <summary>Butiran kiraan &amp; provenance</summary>
+          <pre id="details-content"></pre>
+          <p class="field-note">Semak koordinat, tarikh, timezone dan method yang sama sebelum membandingkan dengan page lain.</p>
+        </details>
+      </section>
+
+      <section id="stars-panel" class="panel stars-panel" aria-labelledby="stars-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark">ILMU FALAK · OFFLINE</p>
+            <h2 id="stars-title">Bintang &amp; buruj</h2>
+          </div>
+          <span class="local-note">Baca &amp; guna pada peranti</span>
+        </div>
+
+        <div class="star-mode-switch" role="tablist" aria-label="Mod bintang">
+          <button id="stars-mode-read" class="button secondary star-mode-button" type="button" role="tab" aria-selected="true" aria-controls="stars-read">Baca</button>
+          <button id="stars-mode-use" class="button secondary star-mode-button" type="button" role="tab" aria-selected="false" aria-controls="stars-use" tabindex="-1">Guna</button>
+        </div>
+
+        <div id="stars-read" role="tabpanel" aria-labelledby="stars-mode-read">
+          <p class="field-note star-intro">12 buruj/zodiak ialah <strong>bukan 12 bintang tetap</strong>. Nama tradisional di bawah ialah rujukan sekunder; ejaan boleh berbeza mengikut naskhah. Bintang wakil hanya digunakan untuk kiraan titik, bukan sempadan buruj.</p>
+          <figure class="zodiac-map">
+<svg class="zodiac-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Peta skematik 12 buruj zodiak: setiap buruj dalam kumpulannya sendiri">
+<rect width="1000" height="1000" fill="#fbf3e2"/>
+<circle cx="500" cy="500" r="478" fill="none" stroke="#2b2118" stroke-width="2"/>
+<circle cx="500" cy="500" r="466" fill="none" stroke="#2b2118" stroke-width="1"/>
+<circle cx="500" cy="500" r="250" fill="none" stroke="#8a7a66" stroke-width="0.8" opacity="0.6"/>
+<line x1="564.7" y1="258.5" x2="620.6" y2="49.9" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="676.8" y1="323.2" x2="829.5" y2="170.5" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="741.5" y1="435.3" x2="950.1" y2="379.4" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="741.5" y1="564.7" x2="950.1" y2="620.6" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="676.8" y1="676.8" x2="829.5" y2="829.5" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="564.7" y1="741.5" x2="620.6" y2="950.1" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="435.3" y1="741.5" x2="379.4" y2="950.1" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="323.2" y1="676.8" x2="170.5" y2="829.5" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="258.5" y1="564.7" x2="49.9" y2="620.6" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="258.5" y1="435.3" x2="49.9" y2="379.4" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="323.2" y1="323.2" x2="170.5" y2="170.5" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<line x1="435.3" y1="258.5" x2="379.4" y2="49.9" stroke="#8a7a66" stroke-width="0.6" opacity="0.5"/>
+<g id="zodiac-Ari">
+<path d="M452.0,229.6 L523.2,200.5 L545.5,181.6 L548.0,170.4" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="548.0" cy="170.4" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="545.5" cy="181.6" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="523.2" cy="200.5" r="2.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="452.0" cy="229.6" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Tau">
+<path d="M612.0,269.5 L640.8,250.7 L650.0,239.6" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M644.9,231.8 L602.0,247.8" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M656.3,229.3 L654.0,234.9" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M656.3,229.3 L670.2,220.4 L698.0,210.9" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M644.9,231.8 L650.0,239.6" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M644.9,231.8 L650.0,230.0 L656.3,229.3" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M650.0,239.6 L652.2,236.0 L654.0,234.9 L676.6,254.9" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="698.0" cy="210.9" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="676.6" cy="254.9" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="670.2" cy="220.4" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="656.3" cy="229.3" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="654.0" cy="234.9" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="652.2" cy="236.0" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="650.0" cy="239.6" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="650.0" cy="230.0" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="644.9" cy="231.8" r="3.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="640.8" cy="250.7" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="612.0" cy="269.5" r="2.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="602.0" cy="247.8" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Gem">
+<path d="M776.2,321.0 L750.1,338.2 L734.7,344.5 L735.8,321.7 L768.8,306.0" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M734.7,344.5 L720.8,365.9 L711.8,356.1" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M720.8,365.9 L712.3,371.5" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M720.8,365.9 L730.6,369.0 L744.4,378.6 L723.6,386.9" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M744.4,378.6 L760.9,394.0" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M744.4,378.6 L769.3,357.1 L784.3,337.2" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M769.3,357.1 L789.6,347.0 L797.5,347.4 L807.8,351.4" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="807.8" cy="351.4" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="797.5" cy="347.4" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="789.6" cy="347.0" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="784.3" cy="337.2" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="776.2" cy="321.0" r="2.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="769.3" cy="357.1" r="2.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="768.8" cy="306.0" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="760.9" cy="394.0" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="750.1" cy="338.2" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="744.4" cy="378.6" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="735.8" cy="321.7" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="734.7" cy="344.5" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="730.6" cy="369.0" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="723.6" cy="386.9" r="2.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="720.8" cy="365.9" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="711.8" cy="356.1" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="712.3" cy="371.5" r="3.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Cnc">
+<path d="M789.9,548.0 L793.3,512.0 L818.9,540.6" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M793.3,512.0 L791.5,495.9 L825.4,452.0" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M791.5,495.9 L774.6,465.3" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="825.4" cy="452.0" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="818.9" cy="540.6" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="793.3" cy="512.0" r="1.5" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="791.5" cy="495.9" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="789.9" cy="548.0" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="774.6" cy="465.3" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Leo">
+<path d="M711.8,636.0 L740.2,637.5 L792.6,626.4 L792.5,642.2 L782.2,651.8 L740.9,654.0 L711.8,636.0" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M782.2,651.8 L784.2,663.6 L801.8,673.6 L807.8,666.7" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M740.9,654.0 L740.2,637.5" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="807.8" cy="666.7" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="801.8" cy="673.6" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="792.5" cy="642.2" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="792.6" cy="626.4" r="3.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="784.2" cy="663.6" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="782.2" cy="651.8" r="2.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="740.9" cy="654.0" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="740.2" cy="637.5" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="711.8" cy="636.0" r="2.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Vir">
+<path d="M698.0,774.3 L679.6,758.4 L667.5,757.0 L645.4,737.2 L620.7,738.4 L619.1,747.4 L603.9,747.7" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M645.4,737.2 L640.6,758.8 L626.7,763.2 L602.0,764.1" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640.6,758.8 L660.3,766.9 L657.0,782.4" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M660.3,766.9 L667.5,757.0" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="698.0" cy="774.3" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="679.6" cy="758.4" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="667.5" cy="757.0" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="660.3" cy="766.9" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="657.0" cy="782.4" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="645.4" cy="737.2" r="3.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="640.6" cy="758.8" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="626.7" cy="763.2" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="620.7" cy="738.4" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="619.1" cy="747.4" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="603.9" cy="747.7" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="602.0" cy="764.1" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Lib">
+<path d="M454.7,802.9 L480.9,815.3 L507.9,848.0 L545.3,807.1 L524.9,752.0 L480.9,815.3" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="545.3" cy="807.1" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="524.9" cy="752.0" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="507.9" cy="848.0" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="480.9" cy="815.3" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="454.7" cy="802.9" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Sco">
+<path d="M313.1,736.8 L306.7,727.9 L303.1,722.7 L312.6,711.8 L331.8,712.6 L345.6,716.7 L347.2,734.7 L348.7,750.0 L361.7,774.4 L367.9,781.5 L396.9,795.4" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M367.9,781.5 L396.5,780.6" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M367.9,781.5 L393.2,807.8" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="396.5" cy="780.6" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="396.9" cy="795.4" r="2.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="393.2" cy="807.8" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="367.9" cy="781.5" r="3.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="361.7" cy="774.4" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="348.7" cy="750.0" r="2.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="347.2" cy="734.7" r="2.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="345.6" cy="716.7" r="1.5" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="331.8" cy="712.6" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="313.1" cy="736.8" r="2.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="312.6" cy="711.8" r="2.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="306.7" cy="727.9" r="2.5" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="303.1" cy="722.7" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Sgr">
+<path d="M263.6,654.4 L259.7,668.7" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M264.1,632.2 L260.4,640.1 L274.0,651.5 L288.2,658.2" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M274.0,651.5 L263.6,654.4 L260.4,640.1 L235.1,655.0 L246.9,664.1 L263.6,654.4" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M246.9,664.1 L259.7,668.7 L271.3,682.2" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M235.1,655.0 L232.0,662.0 L240.1,666.4 L246.9,664.1" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240.1,666.4 L238.3,683.0 L233.1,680.9 L223.0,689.8 L219.7,693.4" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M232.0,662.0 L210.6,670.3 L192.2,658.6 L198.0,634.6 L204.0,613.7 L222.8,620.3" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M204.0,613.7 L224.1,606.6" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="288.2" cy="658.2" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="274.0" cy="651.5" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="271.3" cy="682.2" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="264.1" cy="632.2" r="2.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="263.6" cy="654.4" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="260.4" cy="640.1" r="2.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="259.7" cy="668.7" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="246.9" cy="664.1" r="2.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="240.1" cy="666.4" r="2.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="238.3" cy="683.0" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="235.1" cy="655.0" r="2.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="233.1" cy="680.9" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="232.0" cy="662.0" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="223.0" cy="689.8" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="219.7" cy="693.4" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="224.1" cy="606.6" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="222.8" cy="620.3" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="210.6" cy="670.3" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="204.0" cy="613.7" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="198.0" cy="634.6" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="192.2" cy="658.6" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Cap">
+<path d="M248.0,531.2 L244.1,521.3 L195.9,511.5 L178.7,513.0 L159.7,513.1 L152.0,515.1" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M178.7,513.0 L174.9,488.3 L195.9,511.5" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M244.1,521.3 L215.9,476.0" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M195.9,511.5 L210.0,468.8" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="248.0" cy="531.2" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="244.1" cy="521.3" r="2.2" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="215.9" cy="476.0" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="210.0" cy="468.8" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="195.9" cy="511.5" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="178.7" cy="513.0" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="174.9" cy="488.3" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="159.7" cy="513.1" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="152.0" cy="515.1" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Aqr">
+<path d="M260.2,363.2 L239.0,376.5 L229.1,373.8 L224.5,377.3 L220.4,377.1 L210.0,358.0 L195.1,353.6 L192.2,324.6" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M239.0,376.5 L232.3,357.9 L238.6,342.9" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M232.3,357.9 L223.9,350.6 L212.5,343.0 L209.6,337.2 L201.0,322.7" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M288.2,352.3 L260.2,363.2" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="288.2" cy="352.3" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="260.2" cy="363.2" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="239.0" cy="376.5" r="2.3" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="238.6" cy="342.9" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="232.3" cy="357.9" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="229.1" cy="373.8" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="224.5" cy="377.3" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="223.9" cy="350.6" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="220.4" cy="377.1" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="212.5" cy="343.0" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="210.0" cy="358.0" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="209.6" cy="337.2" r="2.1" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="201.0" cy="322.7" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="195.1" cy="353.6" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="192.2" cy="324.6" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<g id="zodiac-Psc">
+<path d="M333.3,192.2 L328.1,221.3" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333.3,192.2 L323.3,210.1 L328.1,221.3 L319.2,250.7 L311.9,267.6 L303.0,284.0 L308.6,283.1 L315.7,277.5 L322.6,276.1 L338.6,272.3 L346.8,273.3 L362.4,272.1 L374.0,275.3 L384.6,278.1 L383.1,287.0 L391.3,288.2 L397.0,283.5 L391.4,276.2 L384.6,278.1" fill="none" stroke="#5a4a3a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="362.4" cy="272.1" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="346.8" cy="273.3" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="333.3" cy="192.2" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="338.6" cy="272.3" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="328.1" cy="221.3" r="1.5" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="323.3" cy="210.1" r="1.5" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="322.6" cy="276.1" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="319.2" cy="250.7" r="2.0" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="315.7" cy="277.5" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="311.9" cy="267.6" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="308.6" cy="283.1" r="1.5" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="303.0" cy="284.0" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="397.0" cy="283.5" r="1.9" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="391.3" cy="288.2" r="1.4" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="391.4" cy="276.2" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="384.6" cy="278.1" r="1.7" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="383.1" cy="287.0" r="1.6" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+<circle cx="374.0" cy="275.3" r="1.8" fill="#f2c46d" stroke="#2b2118" stroke-width="0.7"/>
+</g>
+<polygon points="897.9,98.2 900.0,50.0 902.1,98.2 906.9,100.2 928.3,81.7 909.8,103.1 911.8,107.9 960.0,110.0 911.8,112.1 909.8,116.9 928.3,138.3 906.9,119.8 902.1,121.8 900.0,170.0 897.9,121.8 893.1,119.8 871.7,138.3 890.2,116.9 888.2,112.1 840.0,110.0 888.2,107.9 890.2,103.1 871.7,81.7 893.1,100.2" fill="#e8762c" opacity="0.85" stroke="#2b2118" stroke-width="1"/><circle cx="900" cy="110" r="7" fill="#fbf3e2" stroke="#2b2118" stroke-width="1"/>
+<g id="zodiac-labels" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#7a3e12" text-anchor="middle" dominant-baseline="middle">
+<text x="500.0" y="74.0">01</text>
+<text x="713.0" y="131.1">02</text>
+<text x="868.9" y="287.0">03</text>
+<text x="926.0" y="500.0">04</text>
+<text x="868.9" y="713.0">05</text>
+<text x="713.0" y="868.9">06</text>
+<text x="500.0" y="926.0">07</text>
+<text x="287.0" y="868.9">08</text>
+<text x="131.1" y="713.0">09</text>
+<text x="74.0" y="500.0">10</text>
+<text x="131.1" y="287.0">11</text>
+<text x="287.0" y="131.1">12</text>
+</g>
+</svg>
+            <figcaption>Nombor 01–12 pada peta sepadan dengan kad buruj di bawah. Peta skematik 12 buruj: <strong>bentuk</strong> setiap buruj ialah bentuk sebenar yang diskalakan seragam, tetapi kedudukan kumpulan dalam bulatan ialah susunan skematik, <strong>bukan kedudukan langit sebenar</strong>. Atribusi: garisan dan nama buruj dari Stellarium Skycultures (western, CC BY-SA); koordinat bintang dari HYG Database v4.1 (CC BY-SA 4.0).</figcaption>
+          </figure>
+          <div id="buruj-list" class="buruj-list" aria-label="Senarai 12 buruj"></div>
+          <details class="star-notes">
+            <summary>Beza Bintang 7, buruj dan nama laut</summary>
+            <p><strong>Bintang 7</strong> dalam tradisi yang dirujuk ialah Syams/Matahari, Qamar/Bulan, ‘Atharid/Utarid, Zuhrah, Zuhal, Musytari dan Marikh. Ia kategori berasingan daripada 12 buruj/zodiak.</p>
+            <p><strong>Belantik</strong> merujuk buruj Orion; <strong>Bintang Tiga Beradik</strong> ialah tiga bintang tali pinggang Orion (Alnitak, Alnilam, Mintaka). <strong>Pari</strong> merujuk Crux/Salib Selatan dan <strong>Biduk</strong> ialah asterisma dalam Ursa Major. Nama-nama ini tidak boleh ditukar sesuka hati dengan satu bintang tunggal.</p>
+            <p><strong>Tajul Muluk:</strong> kajian sekunder menunjukkan ia ialah kompilasi beberapa karya, dan attribusi/cetakan masih berbeza. Katalog ini tidak mendakwa sebagai transkripsi naskhah primer. Rujukan dan lesen data disenaraikan dalam README app.</p>
+          </details>
+        </div>
+
+        <div id="stars-use" role="tabpanel" aria-labelledby="stars-mode-use" hidden>
+          <p id="star-location-note" class="field-note"></p>
+          <form id="star-form" novalidate>
+            <div class="form-grid star-form-grid">
+              <label class="field wide" for="star-object">
+                <span>Objek langit</span>
+                <select id="star-object" required></select>
+              </label>
+              <label class="field" for="star-date">
+                <span>Tarikh tempatan</span>
+                <input id="star-date" type="date" required />
+              </label>
+              <label class="field" for="star-time">
+                <span>Masa tempatan</span>
+                <input id="star-time" type="time" required />
+              </label>
+              <div class="field action-field star-form-actions">
+                <button class="button primary" type="submit">Kira kedudukan</button>
+                <button id="star-use-now" class="button ghost" type="button">Guna masa sekarang</button>
+              </div>
+            </div>
+          </form>
+          <p id="star-status" class="status" role="status" aria-live="polite">Pilih objek dan masa, kemudian kira.</p>
+
+          <div id="star-result" class="star-result" hidden>
+            <div class="star-result-heading">
+              <div>
+                <p class="eyebrow dark">HASIL KIRAAN</p>
+                <h3 id="star-result-title"></h3>
+              </div>
+              <span id="star-result-badge" class="local-note"></span>
+            </div>
+            <p id="star-result-context" class="summary"></p>
+            <div class="star-metrics">
+              <div class="star-metric">
+                <span>Kedudukan ufuk</span>
+                <strong id="star-altitude">—</strong>
+                <small id="star-azimuth">—</small>
+              </div>
+              <div class="star-metric">
+                <span>Terbit seterusnya</span>
+                <strong id="star-rise">—</strong>
+                <small>dalam 24 jam selepas masa dipilih</small>
+              </div>
+              <div class="star-metric">
+                <span>Tenggelam seterusnya</span>
+                <strong id="star-set">—</strong>
+                <small>dalam 24 jam selepas masa dipilih</small>
+              </div>
+            </div>
+            <p id="star-coordinates" class="field-note star-coordinates"></p>
+            <details class="calculation-details star-details">
+              <summary>Butiran koordinat &amp; kaedah</summary>
+              <pre id="star-details"></pre>
+              <p class="field-note">Anggaran untuk pemerhatian amatur: ufuk rata, pembiasan standard, tiada model terrain/cuaca. Bukan navigasi kapal atau ramalan cuaca.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel settings-panel" aria-labelledby="settings-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark">INPUT PENGGUNA</p>
+            <h2 id="settings-title">Lokasi &amp; kaedah kiraan</h2>
+          </div>
+          <span class="local-note">Disimpan tempatan sahaja</span>
+        </div>
+
+        <form id="settings-form" novalidate>
+          <div class="form-grid">
+            <label class="field wide">
+              <span>Bandar / lokasi</span>
+              <select id="preset" name="preset"></select>
+            </label>
+            <label class="field wide">
+              <span>Nama lokasi</span>
+              <input id="location-name" name="nama" type="text" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Latitud <small>(-90 hingga 90)</small></span>
+              <input id="latitude" name="lat" type="number" step="any" min="-90" max="90" required />
+            </label>
+            <label class="field">
+              <span>Longitud <small>(-180 hingga 180)</small></span>
+              <input id="longitude" name="lon" type="number" step="any" min="-180" max="180" required />
+            </label>
+            <label class="field">
+              <span>Elevasi (meter, pilihan)</span>
+              <input id="elevation" name="elev" type="number" step="any" />
+            </label>
+            <label class="field">
+              <span>Timezone IANA</span>
+              <input id="timezone" name="timeZone" type="text" placeholder="Asia/Kuala_Lumpur" required />
+            </label>
+            <div class="field action-field">
+              <span>&nbsp;</span>
+              <button id="lookup-timezone" class="button secondary" type="button">Anggar timezone offline</button>
+            </div>
+            <label class="field">
+              <span>Tarikh Gregorian</span>
+              <input id="date" name="date" type="date" required />
+            </label>
+            <label class="field">
+              <span>Method pengiraan</span>
+              <select id="method" name="method"></select>
+            </label>
+          </div>
+          <p class="field-note coordinate-note">Pilih bandar utama atau isi lat/long manual. Koordinat preset ialah anggaran pusat bandar; semak tarikh, timezone dan method yang sama untuk perbandingan.</p>
+
+          <section class="saved-location-box" aria-labelledby="saved-location-title">
+            <div class="saved-location-heading">
+              <h3 id="saved-location-title">Simpan lokasi sendiri</h3>
+              <span class="local-note">Nama + titik lat/long</span>
+            </div>
+            <p class="field-note">Isi nama lokasi, latitud dan longitud di atas, kemudian simpan. Lokasi tersimpan kekal dalam <code>localStorage</code> peranti dan tidak dihantar ke mana-mana.</p>
+            <div class="saved-location-actions">
+              <button id="save-location" class="button secondary" type="button">Simpan lokasi sendiri</button>
+              <label class="field saved-location-picker" for="saved-location">
+                <span>Lokasi tersimpan</span>
+                <select id="saved-location">
+                  <option value="">Belum ada lokasi tersimpan</option>
+                </select>
+              </label>
+              <button id="delete-saved-location" class="button ghost" type="button" disabled>Padam lokasi</button>
+            </div>
+            <p id="save-location-status" class="status" role="status" aria-live="polite"></p>
+          </section>
+
+          <div id="custom-fields" class="custom-fields" hidden>
+            <p class="field-note">Isi sudut di bawah ufuk. Isha interval &gt; 0 akan menggantikan sudut Isyak.</p>
+            <div class="form-grid three-columns">
+              <label class="field"><span>Sudut Fajr (°)</span><input id="fajr-angle" type="number" min="0" max="90" step="0.1" value="18" /></label>
+              <label class="field"><span>Sudut Isyak (°)</span><input id="isha-angle" type="number" min="0" max="90" step="0.1" value="17" /></label>
+              <label class="field"><span>Isha interval (minit)</span><input id="isha-interval" type="number" min="0" max="240" step="1" value="0" /></label>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary>Tetapan lanjut &amp; pelarasan</summary>
+            <div class="form-grid three-columns advanced-grid">
+              <label class="field"><span>Asar</span><select id="madhab"><option value="shafi">Shafi’i (standard)</option><option value="hanafi">Hanafi</option></select></label>
+              <label class="field"><span>Rule latitude tinggi</span><select id="high-latitude-rule"><option value="middleofthenight">Middle of the night</option><option value="seventhofthenight">Seventh of the night</option><option value="twilightangle">Twilight angle</option></select></label>
+              <label class="field"><span>Polar circle</span><select id="polar-resolution"><option value="Unresolved">Unresolved</option><option value="AqrabYaum">Aqrab yaum</option><option value="AqrabBalad">Aqrab balad</option></select></label>
+              <label class="field"><span>Pembundaran</span><select id="rounding"><option value="method">Ikut method</option><option value="nearest">Nearest</option><option value="up">Up</option><option value="none">None</option></select></label>
+            </div>
+            <p class="field-note">Pelarasan adalah minit dan dipaparkan semula. Nilai lalai ialah 0; jangan gunakan pelarasan untuk meniru jadual tanpa semakan.</p>
+            <div id="adjustments" class="adjustments"></div>
+          </details>
+
+          <div class="form-actions">
+            <button class="button primary" type="submit">Kira waktu solat</button>
+            <button id="reset" class="button ghost" type="button">Set semula</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="privacy-note" aria-label="Privasi dan penafian">
+        <strong>Garis panduan, bukan jadual rasmi.</strong> Tiada peta, geolocation, Bluetooth, analytics, ad SDK, API waktu solat atau API langit. Lokasi, lokasi tersimpan, tetapan dan data katalog disimpan/diproses pada peranti. Hasil ialah <strong>hisab astronomi/anggaran</strong>; rujuk jadual JAKIM atau masjid tempatan secara manual sebelum digunakan. Panel langit bukan navigasi kapal atau ramalan cuaca.
+      </aside>
+    </main>
+
+    <footer class="footer">Waktu solat &amp; panel langit offline · Data kekal pada peranti</footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+HYG Database v4.2 — attribution and license notice
+
+The fixed-star coordinates and selected catalog fields in src/star-data.js are
+derived from the HYG Database v4.2 (2025), published by The Astronomy Nexus:
+https://www.astronexus.com/projects/hyg
+Download used for this derivation:
+https://www.astronexus.com/downloads/catalogs/hygdata_v42.csv.gz
+
+HYG combines data from the Hipparcos Catalog, Yale Bright Star Catalog (5th
+Edition), and Gliese Catalog of Nearby Stars (3rd Edition). The upstream HYG
+database is licensed under Creative Commons Attribution-ShareAlike 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes made for this app:
+- Selected 34 bright/representative stars for this offline panel.
+- Renamed records with stable local IDs and added Malay/traditional context.
+- Converted distance from parsecs to light-years (1 pc = 3.261563777 ly).
+- Rounded numeric fields for display/calculation; retained HYG source IDs.
+
+This derived star catalog is distributed under CC BY-SA 4.0. The full license
+text is included in HYG-CC-BY-SA-4.0.txt. The astronomy calculation library is
+separate and uses the MIT license in src/vendor/ASTRONOMY-ENGINE-LICENSE.txt.
