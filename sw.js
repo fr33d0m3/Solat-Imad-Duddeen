@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solat-offline-v14'
+const CACHE_NAME = 'solat-offline-v16'
 const APP_ASSETS = [
   './index.html',
   './manifest.webmanifest',
@@ -15,6 +15,8 @@ const APP_ASSETS = [
   './src/stars-panel.js',
   './src/buruj-glyphs.js',
   './src/zodiac-zoom.js',
+  './src/qibla.js',
+  './src/qibla-compass.js',
   './src/vendor/adhan.esm.min.js',
   './src/vendor/ADHAN-LICENSE.txt',
   './src/vendor/astronomy.esm.js',

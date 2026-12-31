@@ -111,8 +111,48 @@
             <p class="eyebrow dark">ARAH</p>
             <p id="qibla" class="qibla">—</p>
           </div>
-          <p class="small-note">Sudut dari utara. Ini bukan kompas sensor.</p>
+          <p class="small-note">Sudut dari utara benar, dikira dari koordinat lokasi. Bukan sensor.</p>
         </div>
+        <div class="compass-box">
+          <p id="qibla-location" class="field-note qibla-location">Lokasi kiraan: Kuala Lumpur</p>
+          <div class="compass-stage">
+            <div id="compass-dial" class="compass-dial" role="img" aria-label="Dail kiblat">
+              <div id="compass-ring" class="compass-ring">
+                <span class="ring-label ring-n">U</span>
+                <span class="ring-label ring-e">T</span>
+                <span class="ring-label ring-s">S</span>
+                <span class="ring-label ring-w">B</span>
+                <div id="kaaba-arm" class="kaaba-arm">
+                  <div class="kaaba-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="26" height="26">
+                      <rect x="5" y="7" width="30" height="28" rx="2" fill="#1f1a16"/>
+                      <rect x="5" y="15" width="30" height="4" fill="#c9a24a"/>
+                      <rect x="16" y="26" width="8" height="9" fill="#5a4636"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="compass-pointer" aria-hidden="true">▲</div>
+            </div>
+          </div>
+          <p id="qibla-degree" class="qibla-degree">Kiblat —</p>
+          <div class="compass-row">
+            <button id="compass-start" class="button secondary compass-button" type="button">Aktifkan kompas</button>
+            <p id="compass-status" class="status compass-status" role="status" aria-live="polite">Utara di atas. Tekan butang untuk jejak arah.</p>
+          </div>
+          <div class="offset-row" aria-label="Pembetulan utara">
+            <button id="offset-minus" class="button ghost offset-button" type="button">‹ 1°</button>
+            <button id="offset-reset" class="button ghost offset-button" type="button">Reset</button>
+            <button id="offset-plus" class="button ghost offset-button" type="button">1° ›</button>
+          </div>
+          <p class="field-note">Jika "U" (utara) tidak sepadan dengan utara sebenar, guna ‹ › sehingga sepadan. Kompas memberi utara magnet, jadi pembetulan ini diperlukan di kebanyakan tempat.</p>
+        </div>
+        <details id="qibla-table-details" class="calculation-details">
+          <summary>Sudut kiblat untuk semua bandar preset</summary>
+          <p class="field-note">Sudut dari utara benar. Kaabah sendiri tidak mempunyai sudut kiblat.</p>
+          <p class="field-note">Kompas peranti memberi <strong>utara magnet</strong>. Sisihan magnet (declination) belum dibetulkan, jadi sudut boleh beza beberapa darjah. Jauhkan telefon dari magnet dan logam ketika kalibrasi.</p>
+          <div id="qibla-table" class="qibla-table-wrap"></div>
+        </details>
         <details id="calculation-details" class="calculation-details">
           <summary>Butiran kiraan &amp; provenance</summary>
           <pre id="details-content"></pre>

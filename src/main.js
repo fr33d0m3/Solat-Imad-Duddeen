@@ -20,6 +20,8 @@ import {
 import { todayStringInZone } from './time.js'
 import { initStarsPanel } from './stars-panel.js'
 import { initZodiacZoom } from './zodiac-zoom.js'
+import { cardinalLabel, qiblaBearing } from './qibla.js'
+import { initQiblaCompass } from './qibla-compass.js'
 
 const byId = id => document.getElementById(id)
 const form = byId('settings-form')
@@ -35,6 +37,8 @@ const prayerKeys = Object.keys(PRAYER_LABELS)
 let currentLocation = loadLocation()
 let starsPanel = null
 let timezoneUserEdited = false
+let qiblaCoords = null
+let qiblaCompass = null
 
 function setStatus(message, kind = '') {
   status.textContent = message
@@ -246,6 +250,9 @@ function renderResult(result) {
   byId('summary').textContent = `${location.nama} · ${location.lat.toFixed(6)}, ${location.lon.toFixed(6)} · ${location.timeZone} · ${result.date} · ${result.method.label}`
   byId('engine-badge').textContent = result.engine
   byId('qibla').textContent = `${result.qibla.toFixed(1)}° dari utara`
+  qiblaCoords = { lat: location.lat, lon: location.lon, nama: location.nama }
+  byId('qibla-location').textContent = `Lokasi kiraan: ${location.nama}. Tukar lokasi di bahagian Lokasi jika anda berada di tempat lain.`
+  qiblaCompass?.refresh()
 
   const grid = byId('prayer-grid')
   grid.replaceChildren()
@@ -284,6 +291,33 @@ function renderResult(result) {
       : `Dikira pada peranti, tetapi ${result.times.length - available} waktu tidak tersedia. Semak latitude/rule.`,
     available === result.times.length ? 'success' : 'error'
   )
+}
+
+function renderQiblaTable() {
+  const wrap = byId('qibla-table')
+  const table = document.createElement('table')
+  table.className = 'qibla-table'
+  const head = document.createElement('thead')
+  head.innerHTML = '<tr><th scope="col">Bandar</th><th scope="col">Negara</th><th scope="col">Kiblat</th><th scope="col">Arah</th></tr>'
+  const body = document.createElement('tbody')
+  for (const city of PRESETS) {
+    const row = document.createElement('tr')
+    const bearing = qiblaBearing(city.lat, city.lon)
+    const cells = [
+      city.nama,
+      city.country || '—',
+      bearing === null ? 'Kaabah' : `${bearing.toFixed(1)}°`,
+      bearing === null ? '—' : cardinalLabel(bearing)
+    ]
+    for (const value of cells) {
+      const cell = document.createElement('td')
+      cell.textContent = value
+      row.append(cell)
+    }
+    body.append(row)
+  }
+  table.append(head, body)
+  wrap.replaceChildren(table)
 }
 
 function calculate() {
@@ -389,6 +423,20 @@ starsPanel = initStarsPanel({
   getDefaultDate: () => dateInput.value
 })
 initZodiacZoom()
+renderQiblaTable()
+qiblaCompass = initQiblaCompass({
+  startButton: byId('compass-start'),
+  dial: byId('compass-dial'),
+  ring: byId('compass-ring'),
+  arm: byId('kaaba-arm'),
+  status: byId('compass-status'),
+  degree: byId('qibla-degree'),
+  offsetMinus: byId('offset-minus'),
+  offsetPlus: byId('offset-plus'),
+  offsetReset: byId('offset-reset'),
+  getQiblaDeg: () => (qiblaCoords ? qiblaBearing(qiblaCoords.lat, qiblaCoords.lon) : null),
+  getLocationName: () => (qiblaCoords ? qiblaCoords.nama : 'lokasi ini')
+})
 calculate()
 
 if (window.location.protocol.startsWith('http') && 'serviceWorker' in navigator) {

@@ -37,6 +37,8 @@ export const PRESETS = [
   city('taipei', 'Taipei', 'Taiwan', 'Asia Timur', 25.033976, 121.564498, 'Asia/Taipei'),
 
   // Timur Tengah
+  city('sanaa', "Sana'a", 'Yemen', 'Timur Tengah', 15.369445, 44.191007, 'Asia/Aden'),
+  city('aden', 'Aden', 'Yemen', 'Timur Tengah', 12.785500, 45.018700, 'Asia/Aden'),
   city('riyadh', 'Riyadh', '', 'Timur Tengah', 24.713539, 46.675385, 'Asia/Riyadh'),
   city('jeddah', 'Jeddah', '', 'Timur Tengah', 21.489130, 39.186250, 'Asia/Riyadh'),
   city('makkah', 'Makkah', '', 'Timur Tengah', 21.422487, 39.826168, 'Asia/Riyadh'),
