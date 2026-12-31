@@ -86,3 +86,24 @@ test('ikon Kaabah di atas (0) apabila telefon menghadap kiblat', () => {
   const rot = dialRotation(heading, 0)
   assert.ok(Math.abs(kaabaScreenAngle(q, rot)) < 0.01)
 })
+
+import { tiltCompensatedHeading } from '../src/qibla.js'
+
+test('tilt-compensated heading sama dengan alpha apabila telefon rata', () => {
+  assert.ok(Math.abs(tiltCompensatedHeading(90, 0, 0) - 270) < 0.01)
+  assert.ok(Math.abs(tiltCompensatedHeading(0, 0, 0) - 0) < 0.01)
+  assert.ok(Math.abs(tiltCompensatedHeading(270, 0, 0) - 90) < 0.01)
+})
+
+test('tilt-compensated heading kekal betul apabila telefon condong ke hadapan', () => {
+  // Telefon tegak (beta 90) menghala utara (alpha 0): hala mesti tetap 0 (± beberapa darjah)
+  const h = tiltCompensatedHeading(0, 90, 0)
+  const diff = Math.min(Math.abs(h - 0), 360 - Math.abs(h - 0))
+  assert.ok(diff < 1, `dapat ${h}`)
+})
+
+test('headingFromOrientation guna tilt bila beta/gamma ada, dan abaikan peristiwa relatif', () => {
+  assert.equal(headingFromOrientation({ alpha: 0, beta: 0, gamma: 0, absolute: false }, 0), null)
+  const h = headingFromOrientation({ alpha: 90, beta: 0, gamma: 0, absolute: true }, 0)
+  assert.ok(Math.abs(h - 270) < 0.01)
+})

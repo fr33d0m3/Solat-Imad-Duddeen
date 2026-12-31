@@ -196,50 +196,28 @@ input::placeholder, textarea::placeholder { color: #9a8c76; }
 @media (prefers-reduced-motion: reduce) { .zodiac-stage svg { transition: none; } }
 
 /* Kompas sensor dan jadual kiblat */
-.compass-box { margin-top: 14px; padding: 16px; background: #f2e7cf; border: 1px solid var(--line); border-radius: 3px; }
-.compass-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.compass-head .eyebrow { margin: 0; }
-.compass-dial { position: relative; width: 150px; height: 150px; margin: 14px auto 8px; border: 2px solid #b28a48; border-radius: 50%; background: #fffaf0; }
-.compass-needle { position: absolute; inset: 0; transition: transform 0.12s linear; transform-origin: 50% 50%; }
-.compass-needle span { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); color: #7a3e12; font-size: 22px; line-height: 1; }
-.compass-needle[data-aligned="true"] span { color: var(--green); }
-.compass-box .status { margin: 8px 0 6px; text-align: center; }
-.compass-box .field-note { margin: 0; font-size: 12px; }
 .qibla-table-wrap { overflow-x: auto; margin-top: 10px; }
 .qibla-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .qibla-table th, .qibla-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .qibla-table th { color: var(--green); font-family: Georgia, "Times New Roman", serif; }
 
-/* Kompas ringkas: satu baris, dail hanya muncul selepas diaktifkan */
-.compass-box { margin: 10px 0 0; }
-.compass-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.compass-button { padding: 8px 14px; font-size: 14px; }
-.compass-status { flex: 1; min-width: 180px; margin: 0; font-size: 13px; }
-.compass-dial[hidden] { display: none; }
-.compass-dial { width: 120px; height: 120px; margin: 12px auto 0; }
-.compass-needle span { font-size: 18px; }
-.compass-status { text-align: left; }
-
-/* Dail kiblat: cincin utara + ikon Kaabah */
+/* Kompas kiblat gaya antik */
+.compass-box { margin: 10px 0 0; padding: 16px; background: #f2e7cf; border: 1px solid var(--line); border-radius: 3px; }
 .qibla-location { margin: 0 0 8px; text-align: center; }
 .compass-stage { display: flex; justify-content: center; }
-.compass-dial { position: relative; width: 190px; height: 190px; margin: 6px auto 0; }
-.compass-ring { position: absolute; inset: 0; border: 2px solid #b28a48; border-radius: 50%; background: #fffaf0; transition: transform 0.15s linear; }
-.compass-ring .ring-label { position: absolute; color: #7a3e12; font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; transform: translate(-50%, -50%); }
-.ring-n { left: 50%; top: 10px; }
-.ring-e { left: calc(100% - 10px); top: 50%; }
-.ring-s { left: 50%; top: calc(100% - 10px); }
-.ring-w { left: 10px; top: 50%; }
-.kaaba-arm { position: absolute; inset: 0; transition: transform 0.15s linear; }
-.kaaba-arm[hidden] { display: none; }
-.kaaba-icon { position: absolute; left: 50%; top: 24px; transform: translate(-50%, -50%); transition: transform 0.15s linear; }
-.compass-pointer { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); color: #7a3e12; font-size: 18px; line-height: 1; }
-.compass-dial[data-aligned="true"] .compass-ring { box-shadow: 0 0 0 3px #2f6b4f; }
-.compass-dial[data-aligned="true"] .kaaba-icon { filter: drop-shadow(0 0 4px #2f6b4f); }
-.qibla-degree { margin: 10px 0 0; text-align: center; color: var(--green); font-size: 14px; font-weight: 700; }
+.compass-dial { width: 320px; max-width: 100%; aspect-ratio: 1; margin: 4px auto 0; }
+.compass-svg { width: 100%; height: 100%; display: block; }
+.compass-dial[data-aligned="true"] .compass-svg { filter: drop-shadow(0 0 6px #2f6b4f); }
+.compass-heading { margin: 6px 0 0; text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; color: #4a2f17; font-variant-numeric: tabular-nums; }
+.qibla-degree { margin: 4px 0 0; text-align: center; color: var(--green); font-size: 14px; font-weight: 700; }
+.compass-row { display: flex; justify-content: center; margin-top: 10px; }
+.compass-button { padding: 8px 14px; font-size: 14px; }
+.compass-status { margin: 8px 0 0; text-align: center; font-size: 13px; }
 .offset-row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
 .offset-button { padding: 6px 10px; font-size: 13px; }
-/* Huruf cincin kekal tegak walaupun cincin berputar */
-.compass-ring .ring-label { transform: translate(-50%, -50%) rotate(calc(var(--ring-rot, 0) * -1deg)); }
-.compass-row { justify-content: center; text-align: center; }
-.compass-status { text-align: center; }
+.compass-guide { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #c9a24a; }
+.compass-guide .eyebrow { margin: 0 0 6px; }
+.compass-guide ol { margin: 0 0 8px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.compass-guide .field-note { margin: 6px 0 0; font-size: 12px; }
+.compass-box.no-sensor .sensor-only { display: none; }
+

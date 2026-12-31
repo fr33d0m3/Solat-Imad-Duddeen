@@ -43,15 +43,37 @@ export function arrowRotation(qiblaDeg, headingDeg) {
   return (((qiblaDeg - headingDeg) % 360) + 360) % 360
 }
 
+// Hala kompas daripada alpha/beta/gamma (putaran Z-X-Y, konvensyen W3C).
+// Telefon rata: hala bahagian atas telefon. Telefon condong > 45°: hala belakang telefon (kamera).
+// Hasil: darjah dari utara magnet, 0–360, searah jam. screenAngle ialah putaran skrin (0, 90, 180, 270).
+export function tiltCompensatedHeading(alpha, beta, gamma, screenAngle = 0) {
+  const d = Math.PI / 180
+  const a = alpha * d, b = beta * d, g = gamma * d
+  let east, north
+  if (Math.abs(beta) <= 45) {
+    east = -Math.sin(a) * Math.cos(b)
+    north = Math.cos(a) * Math.cos(b)
+  } else {
+    east = -Math.sin(g) * Math.cos(a) - Math.cos(g) * Math.sin(b) * Math.sin(a)
+    north = -Math.sin(g) * Math.sin(a) + Math.cos(g) * Math.sin(b) * Math.cos(a)
+  }
+  const deg = Math.atan2(east, north) / d
+  return (((deg + screenAngle) % 360) + 360) % 360
+}
+
 // Ambil hala telefon daripada peristiwa orientasi.
-// iOS: webkitCompassHeading (sudah dari utara magnet). Peranti lain: alpha dengan absolute=true.
+// iOS: webkitCompassHeading (sudah dari utara magnet). Android/Chrome: deviceorientationabsolute.
+// Peristiwa relatif (absolute !== true) diabaikan kerana alpha-nya bukan utara.
 // Mengembalikan null jika sensor tidak memberi hala yang boleh dipercayai.
-export function headingFromOrientation(event) {
+export function headingFromOrientation(event, screenAngle = 0) {
   if (!event) return null
   if (typeof event.webkitCompassHeading === 'number' && event.webkitCompassHeading >= 0) {
     return event.webkitCompassHeading
   }
   if (event.absolute === true && typeof event.alpha === 'number') {
+    if (typeof event.beta === 'number' && typeof event.gamma === 'number') {
+      return tiltCompensatedHeading(event.alpha, event.beta, event.gamma, screenAngle)
+    }
     return (360 - event.alpha + 360) % 360
   }
   return null

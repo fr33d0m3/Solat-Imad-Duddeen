@@ -19,6 +19,10 @@ OUT="$APP/release/v$VERSION"; mkdir -p "$OUT"
 python3 "$APP/scripts/build-pwa-zip.py" "$VERSION" "$ESB"
 rm -rf "$WORK/assets"; mkdir -p "$WORK/assets"
 (cd "$WORK/assets" && unzip -q "$OUT/solat-offline-pwa-v$VERSION.zip")
+# CSP hanya untuk PWA (http/https). Dalam APK, halaman dimuat dari file:///android_asset dan
+# APK tiada permission INTERNET. Meta CSP dibuang dari salinan APK sahaja supaya WebView tidak disekat.
+python3 -c "import re,sys;p=sys.argv[1];s=open(p,encoding='utf-8').read();open(p,'w',encoding='utf-8').write(re.sub(r'\s*<meta http-equiv=\"Content-Security-Policy\"[^>]*/>','',s))" "$WORK/assets/index.html"
+grep -q "Content-Security-Policy" "$WORK/assets/index.html" && { echo "CSP masih ada dalam aset APK"; exit 1; } || true
 
 # 2) sumber Android
 mkdir -p "$WORK/gen" "$WORK/classes" "$WORK/compiled"

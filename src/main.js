@@ -251,7 +251,7 @@ function renderResult(result) {
   byId('engine-badge').textContent = result.engine
   byId('qibla').textContent = `${result.qibla.toFixed(1)}° dari utara`
   qiblaCoords = { lat: location.lat, lon: location.lon, nama: location.nama }
-  byId('qibla-location').textContent = `Lokasi kiraan: ${location.nama}. Tukar lokasi di bahagian Lokasi jika anda berada di tempat lain.`
+  byId('qibla-location').textContent = `Lokasi kiraan: ${location.nama}`
   qiblaCompass?.refresh()
 
   const grid = byId('prayer-grid')
@@ -427,8 +427,8 @@ renderQiblaTable()
 qiblaCompass = initQiblaCompass({
   startButton: byId('compass-start'),
   dial: byId('compass-dial'),
-  ring: byId('compass-ring'),
-  arm: byId('kaaba-arm'),
+  svg: byId('compass-svg'),
+  heading: byId('compass-heading'),
   status: byId('compass-status'),
   degree: byId('qibla-degree'),
   offsetMinus: byId('offset-minus'),

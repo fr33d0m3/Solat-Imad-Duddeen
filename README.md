@@ -1,78 +1,65 @@
 # Solat Imad-Duddeen
 
-Panduan waktu solat dan rujukan langit yang berjalan sepenuhnya luar talian. 99 bandar preset, hisab dikira di peranti, panel bintang/buruj (Baca & Guna) dan peta buruj skematik. Tiada GPS, peta lokasi atau API.
+Aplikasi garis panduan waktu solat dan panel langit yang berjalan sepenuhnya pada peranti.
 
-## Fail keluaran (v1.5.3)
+## Fungsi
 
-- **APK Android:** `solat-offline-1.5.3.apk` (versionCode 10)
-- **PWA (iOS dan web):** `solat-offline-pwa-v1.5.3.zip`
-- **Checksum:** `SHA256SUMS.txt`
+- 99 preset koordinat bandar utama dan tiga preset masjid—Masjidil Haram, Masjidil Aqsa dan Masjid Nabawi—disimpan dalam `src/location.js`; label “Arab Saudi” telah dibuang daripada senarai.
+- Lokasi lat/long sendiri boleh diberi nama, disimpan, dipilih semula dan dipadam melalui `localStorage` peranti.
+- Tiada maps, GPS, API waktu solat, API langit, analytics atau upload.
+- Timezone IANA digunakan untuk memaparkan hasil dalam zon bandar, bukan timezone peranti.
+- Kiraan waktu solat menggunakan **Adhan JS 4.4.6**, disalin dalam `src/vendor/` dengan lesen MIT.
+- `sw.js` menyediakan cache app shell untuk penggunaan offline selepas lawatan pertama melalui HTTP(S).
 
-Sahkan checksum selepas muat turun:
+## Panel bintang: Baca dan Guna
 
-| Fail | SHA-256 |
-|---|---|
-| `solat-offline-1.5.3.apk` | `e4c290abd5ba03e8dab9e4b128a58ca4afdd62896efd2e11a9080ba0d904b9dd` |
-| `solat-offline-pwa-v1.5.3.zip` | `642e1ac158abfdd76fdbdf0c35d65b2a809b0ccd4945435cfa2a4713b0421cb0` |
+Panel **Bintang & buruj** mempunyai dua mod:
 
-APK ditandatangani dengan sijil yang sama seperti v1.3.0 hingga v1.5.1. Package `com.solat.offline`. Keizinan INTERNET tidak diperlukan.
+- **Baca** — senarai 12 buruj/zodiak dengan nama tradisional Arab-Melayu, padanan moden, variasi ejaan dan bintang wakil. Ia secara eksplisit menerangkan bahawa 12 buruj bukan 12 bintang tetap dan Bintang 7 ialah kategori berasingan.
+- **Guna** — pilih Matahari, Bulan, planet, 34 bintang tetap atau bintang wakil buruj; masukkan tarikh/masa tempatan; lihat azimuth, altitude, RA/Dec dan terbit/tenggelam seterusnya dalam 24 jam.
 
-## Android (APK)
+Butang **Guna bintang wakil** pada kad buruj terus membuka mod Guna untuk bintang tersebut. Kiraan menggunakan lokasi daripada borang app yang sama, termasuk lokasi tersimpan. Tiada GPS, peta, API atau upload diperlukan.
 
-1. Buka halaman release **v1.5.3** dan muat turun `solat-offline-1.5.3.apk`.
-2. Sahkan checksum (pilihan, tetapi disyorkan).
-3. Buka fail APK dari pemberitahuan muat turun atau app Fail.
-4. Jika telefon minta, benarkan **Pasang aplikasi tidak diketahui** untuk app yang anda guna. Kebenaran ini hanya untuk app itu.
-5. Tekan **Pasang**. Play Protect mungkin memberi amaran kerana app ini tidak datang dari Play Store.
-6. Buka **Solat Imad-Duddeen**.
+### Had dan penafian data
 
-**Kemas kini dari versi lama:** pasang APK ini di atas app sedia ada. Jangan nyahpasang dahulu. Lokasi tersimpan dan data kekal.
+- Koordinat bintang tetap ialah **J2000** daripada subset HYG; posisi of-date dihitung dengan Astronomy Engine. Satu bintang wakil tidak mewakili sempadan atau “pusat” sebenar sesuatu buruj.
+- Terbit/tenggelam ialah kejadian seterusnya dalam 24 jam selepas masa dipilih. `Tiada dalam 24 jam` tidak bermakna objek itu tidak akan terbit/tenggelam langsung; ia mungkin circumpolar, di bawah ufuk, atau sememangnya tiada kejadian dalam tetingkap itu.
+- Kiraan menggunakan ufuk rata dan pembiasan atmosfera standard. Ia tidak mengambil kira terrain, cuaca, polusi cahaya atau ketepatan navigasi kapal.
+- Nama tradisional dan attribusi *Tajul Muluk* dalam panel ialah rujukan sekunder, bukan transkripsi naskhah primer. Ejaan boleh berbeza mengikut naskhah.
 
-## iPhone / iPad (PWA, bukan APK)
+## Sumber data dan lesen
 
-iOS tidak memasang APK. Anda perlu pasang versi web (PWA), dan ia mesti dihoskan di alamat HTTPS.
+- **Astronomy Engine 2.1.19** oleh Don Cross, lesen MIT. Fail ESM yang tidak diubah disalin ke `src/vendor/astronomy.esm.js`; notice terdapat dalam `src/vendor/ASTRONOMY-ENGINE-LICENSE.txt`. Projek: https://github.com/cosinekitty/astronomy
+- **HYG Database v4.2 (2025)**, The Astronomy Nexus. Subset 34 bintang dalam `src/star-data.js` diterbitkan daripada data tersebut dengan perubahan dan atribusi dalam `src/HYG-LICENSE.txt`. Data turunan menggunakan **CC BY-SA 4.0**; teks lesen disertakan dalam `src/HYG-CC-BY-SA-4.0.txt`. Projek: https://www.astronexus.com/projects/hyg
+- Kajian **Stellarium** dan **KStars** telah dilakukan sebagai calon, tetapi tiada kod atau katalog mereka disalin ke app ini. Lesen kod dan data mereka perlu dinilai berasingan; Stellarium menggunakan GPL dan mempunyai kredit data berbeza, manakala KStars juga mempunyai lesen/data catalog yang berbeza.
+- Rujukan nama buruj/zodiak dan perbezaan Bintang 7 termasuk kajian JIMK, Muhamad Shafiq Mohd Ali (Mypolycc, 2023), Shaharir (AIJOSH) dan Wardani. Rujukan nama Melayu Belantik/Pari/Bintang Tiga Beradik juga disemak daripada sumber pendidikan/ensiklopedia Melayu; ia tidak digunakan sebagai bukti katalog koordinat *Tajul Muluk*.
 
-1. Muat turun `solat-offline-pwa-v1.5.3.zip` dari release v1.5.3.
-2. Nyahzip di komputer. Pastikan `index.html` berada di aras paling atas folder.
-3. Muat naik semua isi folder itu ke hosting statik HTTPS. Contohnya GitHub Pages atau hosting lain.
-4. Di iPhone, buka alamat itu dalam **Safari** (bukan Chrome).
-5. Tekan **Kongsi** > **Tambah ke Skrin Utama** > **Tambah**.
-6. Buka app dari ikon di skrin utama.
+## Jalankan dan uji
 
-**Nota iOS:**
-- Selepas dibuka sekali dengan internet, app boleh berfungsi tanpa internet.
-- iOS boleh memadam data laman yang lama tidak digunakan. Lokasi tersimpan mungkin hilang jika ini berlaku.
-- Jika anda tidak mahu hosting sendiri, guna Android atau telefon yang boleh pasang APK.
+Hidangkan folder ini dengan pelayan statik, contohnya:
 
-## Apa yang berubah (v1.5.3)
+```sh
+python3 -m http.server 8080
+```
 
-- **Ikon baharu:** ikon app, ikon PWA dan ikon skrin utama iOS (180 px) kini menggunakan reka bentuk terkini.
-- **Zum peta buruj:** butang −, 100% dan +. Ctrl+tatal atau cubit untuk zum. Seret untuk alih bila di-zum. Dwi-klik untuk zum ke 250%. Papan kekunci: `+`, `−`, `0`, anak panah.
-- **Pembaikan PWA:** fail `app.bundle.js` kini diprecache, jadi app boleh dibuka luar talian selepas pemasangan.
-- **Pembaikan iOS:** ikon skrin utama 180 px dan meta web app untuk mod skrin penuh.
-- **Pengukuhan APK:** akses fail lain dari WebView dimatikan. Pautan luar dibuka dalam pelayar peranti. Butang Back kembali dalam app sebelum keluar.
+Buka melalui HTTP(S) untuk service worker/PWA; modul JavaScript juga memerlukan pelayan statik kerana sekatan modul `file://` pada sesetengah pelayar.
 
-Perubahan v1.5.2: zum peta buruj, pembaikan PWA dan iOS, pengukuhan WebView.
+Jalankan ujian tanpa dependensi tambahan:
 
-Perubahan v1.5.1: nama app ditukar kepada Solat Imad-Duddeen.
+```sh
+npm test
+```
 
-## Hasil ujian
+Ujian meliputi katalog, penukaran timezone/DST, 43 objek langit, fixture Sirius, kes kutub, format koordinat dan regression waktu solat London.
 
-- `node --test`: **15 ujian lulus**, 0 gagal.
-- Ikon launcher APK disahkan sama piksel dengan ikon sumber.
-- Chromium pada aset APK dan PWA, 390×844 dan 1280×900: tajuk betul, 12 kad, 12 ikon, peta 12 buruj dengan nombor, tiada overflow, tiada permintaan luar, tiada ralat.
-- Ujian zum dalam Chromium: butang, Ctrl+tatal, seret, had, dwi-klik, papan kekunci dan set semula lulus.
-- Ujian offline PWA dalam Chromium lulus.
+## Rujukan koordinat
 
-**Belum diuji pada telefon Android sebenar, emulator Android, atau iPhone/Safari sebenar.**
+Koordinat Masjidil Aqsa menggunakan rujukan bangunan solat utama: https://en.wikipedia.org/wiki/Al-Aqsa_Mosque . Semua koordinat preset tetap anggaran dan perlu disemak sebelum digunakan.
 
-## Nota tentang ketepatan
+## Status release
 
-Waktu solat dan maklumat langit ialah hasil kiraan atau anggaran astronomi, bukan jadual rasmi atau alat navigasi. Sebelum digunakan untuk menentukan waktu solat, semak jadual yang berkredibiliti, adil dan amanah atau masjid setempat.
+Source working tree ini mengandungi panel Baca/Guna baharu. Artifact release **v1.2.0 masih kekal tidak diubah**; artifact baharu hanya boleh dihasilkan selepas ujian packaging dan signing dilakukan oleh pemilik keystore.
 
-Peta buruj bersifat **skematik**. Bentuk buruj mengikut data rujukan, tetapi susunan kumpulan buruj dalam bulatan bukan kedudukan sebenar di langit.
+## Penafian
 
-## Lesen dan atribusi
-
-- Data bintang daripada HYG Database v4.1 (CC BY-SA 4.0).
-- Garisan buruj daripada Stellarium Skycultures (CC BY-SA).
+Hasil ialah hisab astronomi/anggaran, bukan jadual rasmi atau navigasi kapal. Semak dengan masjid tempatan sebelum digunakan. Koordinat preset ialah anggaran pusat bandar; timezone nearest-city untuk lat/long manual hanyalah anggaran offline.

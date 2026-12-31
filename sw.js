@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solat-offline-v16'
+const CACHE_NAME = 'solat-offline-v22'
 const APP_ASSETS = [
   './index.html',
   './manifest.webmanifest',

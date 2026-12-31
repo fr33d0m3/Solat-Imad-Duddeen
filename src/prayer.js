@@ -149,6 +149,6 @@ export function calculatePrayerTimes(options) {
       prayerItem('maghrib', times.maghrib, location.timeZone),
       prayerItem('isha', times.isha, location.timeZone)
     ],
-    disclaimer: 'Hisab astronomi/anggaran pada peranti. Semak jadual rasmi JAKIM atau masjid tempatan sebelum digunakan.'
+    disclaimer: 'Anggaran pada peranti. Semak dengan masjid tempatan sebelum digunakan.'
   }
 }
